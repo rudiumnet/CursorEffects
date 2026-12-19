@@ -29,19 +29,15 @@ jobs:
       - name: Generate application icon
         run: python tools/make_icon.py
 
-      - name: Build Windows executable
+      - name: Build single-file Windows executable
         run: |
-          python -m PyInstaller --noconfirm --windowed --collect-submodules cursor_effects --add-data "cursor_effects\builtin;cursor_effects\builtin" --name CursorEffects --icon cursor_effects.ico main.py
-
-      - name: Package executable
-        run: |
-          Compress-Archive -Path dist\CursorEffects\* -DestinationPath CursorEffects-Windows.zip
+          python -m PyInstaller --noconfirm --onefile --windowed --collect-submodules cursor_effects --add-data "cursor_effects\builtin;cursor_effects\builtin" --name CursorEffects --icon cursor_effects.ico main.py
 
       - name: Upload executable to GitHub Release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: CursorEffects-Windows.zip
+          files: dist/CursorEffects.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -50,5 +46,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CursorEffects-Windows
-          path: CursorEffects-Windows.zip
+          path: dist/CursorEffects.exe
           retention-days: 14
