@@ -14,9 +14,9 @@ from __future__ import annotations
 import importlib
 import pkgutil
 
-from . import council, crosshair, meme_pointer, ring, spotlight, stage_spotlight, target  # noqa: F401
+from . import  crosshair, meme_pointer, ring, spotlight, stage_spotlight, target  # noqa: F401
 
-_BUILTIN = ("spotlight", "ring", "crosshair", "target", "stage_spotlight", "meme_pointer", "council")
+_BUILTIN = ("spotlight", "ring", "crosshair", "target", "stage_spotlight", "meme_pointer")
 
 
 def load_builtin_effects(registry, ctx) -> None:
