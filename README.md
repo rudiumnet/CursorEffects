@@ -22,7 +22,7 @@ Build an .exe: `build.bat` (uses PyInstaller).
 |--------------|----------|
 | Effects      | Spotlight, Ring, Crosshair, Target, Stage Spotlight - with live thumbnails |
 | Customize    | Controls generated automatically from the selected effect's parameters |
-| Meme Gallery | Built-in memes (The Council, Neon Arrow, Pointing Glove, Ghost Buddy, Kris, Pointing Guy, Spinning Coin) and your own |
+| Meme Gallery | Built-in memes (Neon Arrow, Pointing Glove, Ghost Buddy, Kris, Pointing Guy, Spinning Coin) and your own |
 | General      | Shortcut, startup, monitors, frame rate, volume, cursor recovery |
 
 ### Meme pointers
@@ -33,15 +33,6 @@ Build an .exe: `build.bat` (uses PyInstaller).
 * **Custom meme editor**: image, sound, X/Y offset. The offset is measured from the cursor
   hotspot to the image's top-left corner (+X right, +Y down). Presets are copied to
   `%APPDATA%\CursorEffects\presets\<id>\` so they survive moving the original files.
-
-### The Council
-A built-in scene based on the "Creation of Adam" pointing meme. The screen darkens, nine characters
-fly in from different edges, a choir swells (`holy.wav`), a chime marks the moment they all point at
-the cursor, and the composition holds until you switch the effect off (then an optional exit animation).
-Everything about the scene is in `COUNCIL_CHARACTERS` in `cursor_effects/effects/council.py`: each
-character has its own image, entry edge, final position relative to the cursor, size, timing, arrival
-sound and aiming mode. The list is ordered back to front. To use your own artwork, replace the PNGs in
-`%APPDATA%\CursorEffects\assets\council\` (same file names) or edit the list.
 
 ## Architecture
 
